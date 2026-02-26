@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEFAS Fon Değer Hesaplayıcı</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f9; }
+        .container { max-width: 400px; margin: auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        input, button { width: 100%; padding: 10px; margin: 10px 0; box-sizing: border-box; }
+        button { background-color: #28a745; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #218838; }
+        .result { margin-top: 20px; padding: 10px; background-color: #e9ecef; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Fon Hesaplayıcı</h2>
+        <form method="POST">
+            <label for="fund_code">Fon Kodu (Örn: MAC, IIH):</label>
+            <input type="text" id="fund_code" name="fund_code" required>
+            
+            <label for="quantity">Adet:</label>
+            <input type="number" id="quantity" name="quantity" step="any" required>
+            
+            <button type="submit">Hesapla</button>
+        </form>
+
+        {% if result %}
+            <div class="result">
+                {% if result.error %}
+                    <p style="color: red;">{{ result.error }}</p>
+                {% else %}
+                    <p><strong>Fon Kodu:</strong> {{ result.code }}</p>
+                    <p><strong>Birim Fiyat:</strong> {{ result.price }} TL</p>
+                    <p><strong>Toplam Değer:</strong> {{ result.total }} TL</p>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
